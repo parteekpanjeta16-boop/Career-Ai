@@ -1,0 +1,9 @@
+{
+  "name": "career-ai-root",
+  "version": "1.0.0",
+  "description": "Root folder for CareerAI chatbot and platform",
+  "main": "project/server.js",
+  "scripts": {
+    "start": "node project/server.js"
+  }
+}

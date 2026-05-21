@@ -1,4 +1,12 @@
 {
-  "users": [],
+  "users": [
+    {
+      "name": "Mayank",
+      "email": "mayanksaini@123gmail.com",
+      "password": "UVdFUlRZVUlPUA==",
+      "assessmentCount": 0,
+      "createdAt": "2026-05-21T06:58:36.661Z"
+    }
+  ],
   "results": []
 }

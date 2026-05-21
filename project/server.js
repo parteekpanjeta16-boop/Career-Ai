@@ -6,7 +6,9 @@ require('dotenv').config();
 
 const app = express();
 const PORT = parseInt(process.env.PORT || 3000, 10);
-const DB_FILE = path.join(__dirname, 'data', 'db.json');
+const DB_FILE = process.env.VERCEL 
+  ? path.join('/tmp', 'db.json')
+  : path.join(__dirname, 'data', 'db.json');
 
 // Middleware
 app.use(cors());
@@ -255,5 +257,10 @@ function startServer(port) {
       }
     });
 }
+if (process.env.VERCEL) {
+  console.log("🚀 CareerAI: Running serverlessly on Vercel.");
+} else {
+  startServer(PORT);
+}
 
-startServer(PORT);
+module.exports = app;

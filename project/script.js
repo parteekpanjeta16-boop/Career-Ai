@@ -923,14 +923,19 @@ async function sendChat(){
     
     let warningMsg = `⚠️ Gemini API error: ${errMsg}.\n\n${fallback}`;
     if (errMsg.includes('Failed to fetch') || errMsg.includes('NetworkError') || errMsg.includes('Failed to execute') || errMsg.includes('unreachable')) {
-      let targetPort = '3000';
-      if (API_BASE) {
-        const match = API_BASE.match(/:(\d+)/);
-        if (match) targetPort = match[1];
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol.startsWith('file');
+      if (isLocal) {
+        let targetPort = '3000';
+        if (API_BASE) {
+          const match = API_BASE.match(/:(\d+)/);
+          if (match) targetPort = match[1];
+        } else {
+          targetPort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+        }
+        warningMsg = `⚠️ (Local Backend Server is not running or unreachable on port ${targetPort})\n\n${fallback}`;
       } else {
-        targetPort = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+        warningMsg = `⚠️ (Backend Server is unreachable or offline)\n\n${fallback}`;
       }
-      warningMsg = `⚠️ (Local Backend Server is not running or unreachable on port ${targetPort})\n\n${fallback}`;
     }
     
     addBubble('ai', warningMsg);
